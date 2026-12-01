@@ -1,0 +1,24 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+.pytest_cache/
+
+# Secrets (see .env.example)
+.env
+
+# Client certificates for the socket proxy, and the local compose file that uses them
+/certs/
+/compose.yml
+
+# Runtime data: state file with the container list and crash log
+/data/
+
+# Private notes
+/concept.md
+
+# OS / editor cruft
+.DS_Store
+.vscode/
+.idea/
