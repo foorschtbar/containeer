@@ -1,4 +1,4 @@
-FROM python:3.12-slim
+FROM python:3.15-slim
 
 # The source label links the package on ghcr.io to the GitHub repository, so
 # it shows up on the repo page and inherits its visibility.
