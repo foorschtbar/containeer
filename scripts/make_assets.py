@@ -122,11 +122,12 @@ def banner_svg() -> str:
     regular = Font("JetBrainsMono-Regular.ttf")
     width, height = 1280, 320
     text_x = 320
-    name, tagline = "containeer", "Tells you when a Docker container is new, missing or keeps crashing."
+    name, tagline = "containeer", "Your containers, on watch."
 
-    name_size, tag_size = 88, 22
-    name_y, tag_y, dim_y = 152, 202, 246
+    name_size, tag_size = 88, 32
+    name_y, tag_y, dim_y = 152, 204, 246
     cursor_x = text_x + bold.advance(name, name_size)
+    dim_end = cursor_x + bold.advance("_", name_size)  # the dimension line is as wide as the wordmark
     tag_end = text_x + regular.advance(tagline, tag_size)
     if tag_end > width - 48:
         sys.exit(f"tagline too long: ends at {tag_end:.0f}px")
@@ -137,11 +138,11 @@ def banner_svg() -> str:
     )
     dim = (
         f'<g stroke="{DIM}" stroke-width="2.5" fill="{DIM}" opacity="0.6">'
-        f'<line x1="{text_x}" y1="{dim_y}" x2="{tag_end:.1f}" y2="{dim_y}"/>'
+        f'<line x1="{text_x}" y1="{dim_y}" x2="{dim_end:.1f}" y2="{dim_y}"/>'
         f'<line x1="{text_x}" y1="{dim_y - 9}" x2="{text_x}" y2="{dim_y + 9}"/>'
-        f'<line x1="{tag_end:.1f}" y1="{dim_y - 9}" x2="{tag_end:.1f}" y2="{dim_y + 9}"/>'
+        f'<line x1="{dim_end:.1f}" y1="{dim_y - 9}" x2="{dim_end:.1f}" y2="{dim_y + 9}"/>'
         f'<polygon points="{text_x},{dim_y} {text_x + 11},{dim_y - 5} {text_x + 11},{dim_y + 5}" stroke="none"/>'
-        f'<polygon points="{tag_end:.1f},{dim_y} {tag_end - 11:.1f},{dim_y - 5} {tag_end - 11:.1f},{dim_y + 5}" stroke="none"/></g>'
+        f'<polygon points="{dim_end:.1f},{dim_y} {dim_end - 11:.1f},{dim_y - 5} {dim_end - 11:.1f},{dim_y + 5}" stroke="none"/></g>'
     )
     icon = (
         '<g transform="translate(48 48) scale(0.875)">'

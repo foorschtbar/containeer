@@ -4,7 +4,7 @@ FROM python:3.12-slim
 # it shows up on the repo page and inherits its visibility.
 LABEL org.opencontainers.image.source="https://github.com/foorschtbar/containeer" \
       org.opencontainers.image.licenses="MIT" \
-      org.opencontainers.image.description="Tells you on Telegram when a Docker container is new, missing or keeps crashing"
+      org.opencontainers.image.description="Lightweight Docker watcher: a Telegram message about new, missing and crash-looping containers, only when something changed"
 
 ENV PYTHONUNBUFFERED=1 \
     PYTHONDONTWRITEBYTECODE=1 \

@@ -18,7 +18,7 @@ from .state import StateStore
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(
         prog="containeer",
-        description="Tells you about new and missing Docker containers.",
+        description="Lightweight Docker watcher: reports new, missing and crash-looping containers.",
     )
     sub = parser.add_subparsers(dest="command")
     sub.add_parser("run", help="run continuously (default)")

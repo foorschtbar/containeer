@@ -1,8 +1,8 @@
 <p align="center">
-  <img src="assets/banner.svg" alt="containeer: tells you when a Docker container is new, missing or keeps crashing" width="720">
+  <img src="assets/banner.svg" alt="containeer: your containers, on watch" width="720">
 </p>
 
-Tells you on Telegram when a Docker container is **new**, **missing** or **keeps crashing**. It checks on a schedule (every 4 hours by default) and only sends a message when something changed since the last check. No changes, no message.
+A lightweight Docker watcher: a Telegram message about **new**, **missing** and **crash-looping** containers, only when something changed. It checks on a schedule (every 4 hours by default) and compares with the last check. No changes, no message.
 
 ```
 containeer · myserver
