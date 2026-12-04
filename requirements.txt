@@ -1,4 +1,4 @@
 docker>=7.0,<8
-croniter>=2.0
+croniter>=7.0.0
 requests>=2.31
 tzdata
